@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>XML + XSLT · Student mark list (notes)</title>
+    <!-- highlight.js for syntax highlighting -->
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-light.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz@14..32&family=JetBrains+Mono&display=swap"
+        rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #f8fafc;
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            color: #0f172a;
+            padding: 2rem 1rem;
+        }
+
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 2rem;
+            box-shadow: 0 20px 40px -12px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+            padding: 2.5rem 2rem;
+        }
+
+        h1 {
+            font-size: 2.6rem;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+            background: linear-gradient(145deg, #b45309, #7b341e);
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 0.5rem;
+        }
+
+        .subhead {
+            font-size: 1.1rem;
+            color: #475569;
+            border-left: 4px solid #b45309;
+            padding-left: 1.2rem;
+            margin: 0.5rem 0 2rem 0;
+        }
+
+        h2 {
+            font-size: 1.8rem;
+            font-weight: 600;
+            margin: 2rem 0 1rem 0;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid #e2e8f0;
+        }
+
+        h3 {
+            font-size: 1.4rem;
+            font-weight: 600;
+            margin: 1.8rem 0 0.5rem 0;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        h3 .filename {
+            background: #fff3e0;
+            color: #9a3412;
+            padding: 0.2rem 1.2rem;
+            border-radius: 40px;
+            font-size: 1rem;
+            font-weight: 500;
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .folder-structure {
+            background: #f1f5f9;
+            border-radius: 24px;
+            padding: 1.8rem;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 1rem;
+            line-height: 2;
+            border: 1px solid #cbd5e1;
+            margin: 1.8rem 0;
+            box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.02);
+        }
+
+        .folder-structure pre {
+            margin: 0;
+            white-space: pre-wrap;
+            word-break: keep-all;
+            color: #ffffff;
+        }
+
+        .code-card {
+            background: #0f172a;
+            border-radius: 20px;
+            margin: 1.8rem 0 2.2rem 0;
+            overflow: hidden;
+            border: 1px solid #334155;
+            box-shadow: 0 12px 24px -12px rgba(0, 0, 0, 0.4);
+        }
+
+        .code-header {
+            background: #1e293b;
+            padding: 0.8rem 1.8rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: #fbbf24;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.95rem;
+            border-bottom: 1px solid #334155;
+        }
+
+        .code-header .lang-badge {
+            background: #374151;
+            padding: 0.25rem 1rem;
+            border-radius: 30px;
+            color: #e2e8f0;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        .copy-btn {
+            background: transparent;
+            border: 1px solid #4b5563;
+            color: #e2e8f0;
+            padding: 0.3rem 1.2rem;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            font-family: 'Inter', sans-serif;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .copy-btn:hover {
+            background: #b45309;
+            border-color: #b45309;
+            color: white;
+        }
+
+        .copy-btn.copied {
+            background: #10b981;
+            border-color: #10b981;
+            color: white;
+        }
+
+        pre {
+            margin: 0;
+            padding: 1.8rem !important;
+            background: #0f172a !important;
+        }
+
+        code {
+            font-family: 'JetBrains Mono', monospace !important;
+            font-size: 0.9rem;
+            line-height: 1.6;
+            color: #4500fc;
+        }
+
+        .setup-box {
+            background: #f1f5f9;
+            border-radius: 20px;
+            padding: 1.5rem 2rem;
+            margin: 2rem 0;
+            border: 1px solid #cbd5e1;
+        }
+
+        .setup-box p {
+            margin: 0.7rem 0;
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .terminal {
+            background: #1e293b;
+            color: #bbf7d0;
+            border-radius: 16px;
+            padding: 1.4rem 2rem;
+            font-family: 'JetBrains Mono', monospace;
+            border: 1px solid #334155;
+        }
+
+        .preview-table {
+            background: #f8fafc;
+            border-radius: 20px;
+            padding: 1.5rem;
+            border: 1px solid #cbd5e1;
+            margin: 2rem 0;
+            overflow-x: auto;
+        }
+
+        .preview-table table {
+            width: 100%;
+            border-collapse: collapse;
+            background: #f0f9ff;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.05);
+        }
+
+        .preview-table th {
+            background: #b45309;
+            color: white;
+            font-weight: 600;
+            padding: 0.75rem 1rem;
+        }
+
+        .preview-table td {
+            background: #fff;
+            padding: 0.75rem 1rem;
+            border-bottom: 1px solid #d1d5db;
+            text-align: center;
+        }
+
+        .check-note {
+            background: #ecfdf5;
+            border-left: 6px solid #10b981;
+            padding: 1rem 1.8rem;
+            border-radius: 16px;
+            margin: 1.8rem 0;
+            font-size: 1rem;
+            color: #065f46;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .check-note .emoji {
+            font-size: 2rem;
+        }
+
+        .warning-note {
+            background: #fff7ed;
+            border-left: 6px solid #ea580c;
+            padding: 1rem 1.8rem;
+            border-radius: 16px;
+            margin: 1.8rem 0;
+            color: #7b341e;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 3rem;
+            color: #64748b;
+            font-size: 0.95rem;
+        }
+
+        hr {
+            border: none;
+            height: 1px;
+            background: linear-gradient(90deg, #e2e8f0, #b45309, #e2e8f0);
+            margin: 2.5rem 0;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>📘 XML + XSLT · student mark list</h1>
+        <div class="subhead">Complete notes · folder setup · code check · professional preview</div>
+
+        <!-- folder structure -->
+        <h2>📁 Project folder (XAMPP htdocs)</h2>
+        <div class="folder-structure">
+            <pre>C:\xampp\htdocs\
+└── xmlproject/
+    ├── student.xml
+    └── student.xsl</pre>
+        </div>
+        <div class="check-note">
+            <span class="emoji">✅</span> <span><strong>No issues</strong> – files are correctly named and linked. The
+                XML references the XSLT via <code>&lt;?xml-stylesheet ... ?&gt;</code>.</span>
+        </div>
+
+        <!-- student.xml -->
+        <h3>📄 student.xml <span class="filename">XML data</span></h3>
+        <div class="code-card">
+            <div class="code-header">
+                <span class="lang-badge">XML</span>
+                <button class="copy-btn" data-code="xmlfile">📋 Copy XML</button>
+            </div>
+            <pre><code id="xmlfile" class="language-xml">&lt;?xml version="1.0"?&gt;
+&lt;?xml-stylesheet type="text/xsl" href="student.xsl"?&gt;
+
+&lt;marklist&gt;
+    &lt;student&gt;
+        &lt;no&gt;101&lt;/no&gt;
+        &lt;name&gt;Nisha&lt;/name&gt;
+        &lt;m1&gt;56&lt;/m1&gt;
+        &lt;m2&gt;67&lt;/m2&gt;
+        &lt;m3&gt;89&lt;/m3&gt;
+        &lt;m4&gt;90&lt;/m4&gt;
+    &lt;/student&gt;
+    &lt;student&gt;
+        &lt;no&gt;102&lt;/no&gt;
+        &lt;name&gt;Meena&lt;/name&gt;
+        &lt;m1&gt;56&lt;/m1&gt;
+        &lt;m2&gt;67&lt;/m2&gt;
+        &lt;m3&gt;89&lt;/m3&gt;
+        &lt;m4&gt;90&lt;/m4&gt;
+    &lt;/student&gt;
+    &lt;student&gt;
+        &lt;no&gt;103&lt;/no&gt;
+        &lt;name&gt;Haja&lt;/name&gt;
+        &lt;m1&gt;56&lt;/m1&gt;
+        &lt;m2&gt;67&lt;/m2&gt;
+        &lt;m3&gt;89&lt;/m3&gt;
+        &lt;m4&gt;90&lt;/m4&gt;
+    &lt;/student&gt;
+&lt;/marklist&gt;</code></pre>
+        </div>
+
+        <!-- student.xsl -->
+        <h3>📄 student.xsl <span class="filename">XSLT stylesheet</span></h3>
+        <div class="code-card">
+            <div class="code-header">
+                <span class="lang-badge">XSLT</span>
+                <button class="copy-btn" data-code="xslfile">📋 Copy XSLT</button>
+            </div>
+            <pre><code id="xslfile" class="language-xml">&lt;?xml version="1.0"?&gt;
+&lt;xsl:stylesheet version="1.0"
+    xmlns:xsl="http://www.w3.org/1999/XSL/Transform"&gt;
+
+    &lt;xsl:template match="/"&gt;
+        &lt;html&gt;
+            &lt;body bgcolor="wheat"&gt;
+                &lt;center&gt;
+                    &lt;h2&gt;Student Mark List&lt;/h2&gt;
+                    &lt;table border="1" bgcolor="lightblue"&gt;
+                        &lt;tr&gt;
+                            &lt;th&gt;Number&lt;/th&gt;
+                            &lt;th&gt;Name&lt;/th&gt;
+                            &lt;th&gt;Mark1&lt;/th&gt;
+                            &lt;th&gt;Mark2&lt;/th&gt;
+                            &lt;th&gt;Mark3&lt;/th&gt;
+                            &lt;th&gt;Mark4&lt;/th&gt;
+                        &lt;/tr&gt;
+                        &lt;xsl:for-each select="marklist/student"&gt;
+                            &lt;tr&gt;
+                                &lt;td&gt;&lt;xsl:value-of select="no"/&gt;&lt;/td&gt;
+                                &lt;td&gt;&lt;xsl:value-of select="name"/&gt;&lt;/td&gt;
+                                &lt;td&gt;&lt;xsl:value-of select="m1"/&gt;&lt;/td&gt;
+                                &lt;td&gt;&lt;xsl:value-of select="m2"/&gt;&lt;/td&gt;
+                                &lt;td&gt;&lt;xsl:value-of select="m3"/&gt;&lt;/td&gt;
+                                &lt;td&gt;&lt;xsl:value-of select="m4"/&gt;&lt;/td&gt;
+                            &lt;/tr&gt;
+                        &lt;/xsl:for-each&gt;
+                    &lt;/table&gt;
+                &lt;/center&gt;
+            &lt;/body&gt;
+        &lt;/html&gt;
+    &lt;/xsl:template&gt;
+&lt;/xsl:stylesheet&gt;</code></pre>
+        </div>
+
+        <!-- quick check: code issues? -->
+        <div class="warning-note">
+            <strong style="font-size:1.3rem;">🔍 code review & possible improvements</strong>
+            <ul style="margin-top:1rem; margin-left:1.5rem;">
+                <li>✅ XML well‑formed, XSLT syntax correct.</li>
+                <li>✅ <code>&lt;?xml-stylesheet ... ?&gt;</code> points to <code>student.xsl</code> – correct relative
+                    path.</li>
+                <li>⚠️ XSLT generates HTML with <code>bgcolor="wheat"</code> and <code>bgcolor="lightblue"</code> –
+                    these are deprecated but still work in all browsers (no issue for lab).</li>
+                <li>⚠️ No <code>&lt;head&gt;</code> section in HTML – but browser renders fine; could be added for
+                    completeness.</li>
+                <li>⚠️ All marks are identical (example data) – fine for demonstration.</li>
+            </ul>
+        </div>
+
+        <!-- setup instructions -->
+        <h2>⚙️ How to run (XAMPP / Apache)</h2>
+        <div class="setup-box">
+            <p>1️⃣ Install XAMPP and start <strong>Apache</strong> from the control panel.</p>
+            <p>2️⃣ Create folder: <code>C:\xampp\htdocs\xmlproject\</code></p>
+            <p>3️⃣ Place <code>student.xml</code> and <code>student.xsl</code> inside.</p>
+            <p>4️⃣ Open browser → <a href="http://localhost/xmlproject/student.xml"
+                    target="_blank">http://localhost/xmlproject/student.xml</a></p>
+            <p>5️⃣ Apache will serve the XML, and the browser will apply the XSLT transformation automatically.</p>
+        </div>
+
+        <!-- simulated output (what the browser shows) -->
+        <h2>📊 Rendered output (simulated)</h2>
+        <div class="preview-table">
+            <center>
+                <h3 style="margin-bottom:1rem; color:#7b341e;">Student Mark List</h3>
+            </center>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Number</th>
+                        <th>Name</th>
+                        <th>Mark1</th>
+                        <th>Mark2</th>
+                        <th>Mark3</th>
+                        <th>Mark4</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>101</td>
+                        <td>Nisha</td>
+                        <td>56</td>
+                        <td>67</td>
+                        <td>89</td>
+                        <td>90</td>
+                    </tr>
+                    <tr>
+                        <td>102</td>
+                        <td>Meena</td>
+                        <td>56</td>
+                        <td>67</td>
+                        <td>89</td>
+                        <td>90</td>
+                    </tr>
+                    <tr>
+                        <td>103</td>
+                        <td>Haja</td>
+                        <td>56</td>
+                        <td>67</td>
+                        <td>89</td>
+                        <td>90</td>
+                    </tr>
+                </tbody>
+            </table>
+            <p style="text-align:center; margin-top:1rem; color:#4b5563;">✔ Table styled as per XSLT (bgcolor wheat,
+                lightblue table)</p>
+        </div>
+
+        <!-- common issues & troubleshooting -->
+        <h2>🧪 Troubleshooting & notes</h2>
+        <div style="background:#e6f7ff; border-radius:16px; padding:1.5rem;">
+            <ul style="margin-left:1.5rem;">
+                <li><strong>XML not transforming?</strong> Make sure both files are in the same directory and the XSLT
+                    href is correct (case‑sensitive).</li>
+                <li><strong>Browser shows raw XML:</strong> Some browsers (Chrome with local files) restrict XSLT for
+                    security. Use Apache (localhost) as described – it always works.</li>
+                <li><strong>Apache port:</strong> Default is 80. If you changed it (e.g., 8080), adjust URL accordingly:
+                    <code>http://localhost:8080/xmlproject/student.xml</code>.</li>
+                <li><strong>XSLT version:</strong> 1.0 is fully supported by all browsers.</li>
+            </ul>
+        </div>
+
+        <!-- additional professional touches -->
+        <hr>
+        <div
+            style="display: flex; gap: 1.8rem; flex-wrap: wrap; justify-content: center; background: #f1f4f9; padding: 1.8rem; border-radius: 1.5rem;">
+            <div><span style="font-size:2rem;">📌</span> <strong>student.xml</strong> – data</div>
+            <div><span style="font-size:2rem;">📌</span> <strong>student.xsl</strong> – transformation</div>
+            <div><span style="font-size:2rem;">📌</span> <strong>Apache</strong> – http://localhost/xmlproject/</div>
+            <div><span style="font-size:2rem;">📌</span> <strong>Output</strong> – HTML table</div>
+        </div>
+
+        <footer>
+            ⚡ study notes · XML + XSLT lab · reviewed and ready for reference
+        </footer>
+    </div>
+
+    <!-- highlight.js & copy buttons -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/xml.min.js"></script>
+    <script>
+        hljs.highlightAll();
+
+        // Copy functionality
+        document.querySelectorAll('.copy-btn').forEach(btn => {
+            btn.addEventListener('click', function (e) {
+                const targetId = this.getAttribute('data-code');
+                const codeElement = document.getElementById(targetId);
+                let codeText = codeElement.innerText || codeElement.textContent;
+
+                navigator.clipboard.writeText(codeText).then(() => {
+                    const originalText = this.innerText;
+                    this.innerText = 'Copied!';
+                    this.classList.add('copied');
+                    setTimeout(() => {
+                        this.innerText = originalText;
+                        this.classList.remove('copied');
+                    }, 2000);
+                }).catch(() => alert('Unable to copy.'));
+            });
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JSP · Arithmetic program (Notes)</title>
+    <!-- highlight.js for syntax highlighting (HTML + JSP) -->
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-light.min.css">
+    <!-- Google Fonts: clean reading & monospace -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz@14..32&family=JetBrains+Mono&display=swap"
+        rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #f5f7fb;
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            color: #1e293b;
+            padding: 2rem 1rem;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 2rem;
+            box-shadow: 0 20px 40px -12px rgba(0, 0, 0, 0.15);
+            overflow: hidden;
+            padding: 2.5rem 2rem;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+            background: linear-gradient(135deg, #b45309, #92400e);
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 0.25rem;
+        }
+
+        .subhead {
+            font-size: 1.1rem;
+            color: #475569;
+            border-left: 4px solid #b45309;
+            padding-left: 1.2rem;
+            margin: 1rem 0 2rem 0;
+        }
+
+        h2 {
+            font-size: 1.8rem;
+            font-weight: 600;
+            margin: 2rem 0 1rem 0;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid #e2e8f0;
+        }
+
+        h3 {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin: 1.8rem 0 0.5rem 0;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        h3 .filename {
+            background: #ffedd5;
+            color: #9a3412;
+            padding: 0.2rem 1rem;
+            border-radius: 40px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .folder-structure {
+            background: #f1f5f9;
+            border-radius: 20px;
+            padding: 1.5rem;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.95rem;
+            line-height: 1.8;
+            border: 1px solid #cbd5e1;
+            margin: 1.5rem 0;
+        }
+
+        .folder-structure pre {
+            margin: 0;
+            white-space: pre-wrap;
+            word-break: keep-all;
+            color: #ffffff;
+        }
+
+        .check-note {
+            background: #ecfdf5;
+            border-left: 5px solid #10b981;
+            padding: 0.75rem 1.2rem;
+            border-radius: 12px;
+            margin: 1.5rem 0 1rem 0;
+            font-size: 0.95rem;
+            color: #065f46;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        .check-note .emoji {
+            font-size: 1.4rem;
+        }
+
+        .code-card {
+            background: #0f172a;
+            border-radius: 18px;
+            margin: 1.5rem 0 2rem 0;
+            overflow: hidden;
+            border: 1px solid #334155;
+            box-shadow: 0 8px 16px -8px rgba(0, 0, 0, 0.3);
+        }
+
+        .code-header {
+            background: #1e293b;
+            padding: 0.6rem 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: #fcd34d;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.9rem;
+            border-bottom: 1px solid #334155;
+        }
+
+        .code-header .lang-badge {
+            background: #374151;
+            padding: 0.25rem 0.8rem;
+            border-radius: 30px;
+            color: #cbd5e1;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        .copy-btn {
+            background: transparent;
+            border: 1px solid #4b5563;
+            color: #e2e8f0;
+            padding: 0.25rem 1rem;
+            border-radius: 30px;
+            font-size: 0.8rem;
+            font-family: 'Inter', sans-serif;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .copy-btn:hover {
+            background: #b45309;
+            border-color: #b45309;
+            color: white;
+        }
+
+        .copy-btn.copied {
+            background: #10b981;
+            border-color: #10b981;
+            color: white;
+        }
+
+        pre {
+            margin: 0;
+            padding: 1.5rem !important;
+            background: #0f172a !important;
+        }
+
+        code {
+            font-family: 'JetBrains Mono', monospace !important;
+            font-size: 0.9rem;
+            line-height: 1.5;
+            color: #e2e8f0;
+        }
+
+        .terminal-step {
+            background: #1e293b;
+            color: #bbf7d0;
+            border-radius: 16px;
+            padding: 1.2rem 1.8rem;
+            font-family: 'JetBrains Mono', monospace;
+            border: 1px solid #334155;
+            margin: 1.5rem 0;
+        }
+
+        .terminal-step p {
+            margin: 0.5rem 0;
+            color: #facc15;
+        }
+
+        .terminal-step .command {
+            color: #94a3b8;
+        }
+
+        .io-example {
+            background: #f8fafc;
+            border-radius: 16px;
+            padding: 1.4rem;
+            border: 1px solid #cbd5e1;
+            font-family: 'JetBrains Mono', monospace;
+            margin: 1.8rem 0;
+        }
+
+        .io-example .line {
+            color: #0f172a;
+            margin: 0.3rem 0;
+        }
+
+        .io-example .output {
+            color: #059669;
+            font-weight: 500;
+        }
+
+        .io-example .comment {
+            color: #6b7280;
+            font-style: italic;
+        }
+
+        hr {
+            border: none;
+            height: 1px;
+            background: linear-gradient(to right, #e2e8f0, #94a3b8, #e2e8f0);
+            margin: 2.5rem 0;
+        }
+
+        .improve-note {
+            background: #fef3c7;
+            border-left: 5px solid #d97706;
+            padding: 1rem 1.5rem;
+            border-radius: 16px;
+            margin: 2rem 0;
+            color: #78350f;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 3rem;
+            color: #64748b;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>🧮 JSP math program · notes</h1>
+        <div class="subhead">ex3.html + ex3.jsp – arithmetic using radio buttons &amp; scriptlet</div>
+
+        <!-- folder structure (XAMPP tomcat) -->
+        <h2>📁 Folder structure (deploy on Tomcat)</h2>
+        <div class="folder-structure">
+            <pre>C:\xampp\tomcat\webapps\
+└── IMCA/
+    ├── ex3.html          (form with radio buttons)
+    └── ex3.jsp           (result page with calculation)</pre>
+        </div>
+        <div class="check-note">
+            <span class="emoji">✅</span> <span>Place both files inside <strong>IMCA</strong> folder under Tomcat
+                webapps.</span>
+        </div>
+
+        <!-- ex3.html -->
+        <h3>📄 ex3.html <span class="filename">user input form</span></h3>
+        <div class="code-card">
+            <div class="code-header">
+                <span class="lang-badge">HTML</span>
+                <button class="copy-btn" data-code="ex3html">📋 Copy code</button>
+            </div>
+            <pre><code id="ex3html" class="language-html">&lt;!-- ex3.html : operation selection form --&gt;
+&lt;html&gt;
+&lt;head&gt;
+    &lt;title&gt;JSP Math Program&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1 align="center"&gt;Simple Program for JSP&lt;/h1&gt;
+    &lt;b&gt;Mathematics&lt;/b&gt;
+    &lt;hr size="3"&gt;
+
+    &lt;!-- Form submits to ex3.jsp via POST --&gt;
+    &lt;form action="ex3.jsp" method="post"&gt;
+        &lt;font size="5"&gt;
+            &lt;!-- radio buttons for operation --&gt;
+            &lt;input type="radio" name="a1" value="ADD"&gt; Addition &lt;br&gt;
+            &lt;input type="radio" name="a1" value="SUB"&gt; Subtraction &lt;br&gt;
+            &lt;input type="radio" name="a1" value="MUL"&gt; Multiplication &lt;br&gt;
+            &lt;input type="radio" name="a1" value="DIV"&gt; Division &lt;br&gt;
+        &lt;/font&gt;
+
+        &lt;br&gt;&lt;br&gt;
+        Enter First value
+        &lt;input type="text" name="t1"&gt;
+        &lt;br&gt;&lt;br&gt;
+
+        Enter Second value
+        &lt;input type="text" name="t2"&gt;
+        &lt;br&gt;&lt;br&gt;
+
+        &lt;input type="submit" value="Submit"&gt;
+        &lt;input type="reset" value="Clear"&gt;
+    &lt;/form&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+        </div>
+        <div class="small-note" style="margin-top:-1.5rem; margin-bottom:1rem;">✔ radio group name = "a1" · text fields
+            "t1" and "t2"</div>
+
+        <!-- ex3.jsp (improved with comments and division check) -->
+        <h3>📄 ex3.jsp <span class="filename">result + calculation</span></h3>
+        <div class="code-card">
+            <div class="code-header">
+                <span class="lang-badge">JSP (scriptlet)</span>
+                <button class="copy-btn" data-code="ex3jsp">📋 Copy code</button>
+            </div>
+            <pre><code id="ex3jsp" class="language-jsp">&lt;%@ page import="java.io.*" %&gt; &lt;!-- optional import --&gt;
+&lt;html&gt;
+&lt;head&gt;
+    &lt;title&gt;JSP Result&lt;/title&gt;
+&lt;/head&gt;
+&lt;body bgcolor="pink" text="green"&gt;  &lt;!-- original colours (can be changed) --&gt;
+    &lt;h1 align="center"&gt;
+        Result for &lt;%= request.getParameter("a1") %&gt;
+    &lt;/h1&gt;
+
+    &lt;font size="5"&gt;
+    &lt;%
+        // --- get parameters from request ---
+        String op = request.getParameter("a1");   // radio value: ADD, SUB, MUL, DIV
+        String t1 = request.getParameter("t1");
+        String t2 = request.getParameter("t2");
+
+        int i = 0, j = 0, k = 0;
+        boolean valid = true;
+
+        // --- parse inputs with basic error handling ---
+        try {
+            i = Integer.parseInt(t1);
+            j = Integer.parseInt(t2);
+        } catch (NumberFormatException e) {
+            out.println("&lt;p style='color:red;'&gt;❌ Please enter valid integers!&lt;/p&gt;");
+            valid = false;
+        }
+
+        // --- perform operation only if inputs are valid and operation selected ---
+        if (valid && op != null) {
+            if (op.equals("ADD")) {
+                k = i + j;
+            } else if (op.equals("SUB")) {
+                k = i - j;
+            } else if (op.equals("MUL")) {
+                k = i * j;
+            } else if (op.equals("DIV")) {
+                // ** corrected: division by zero check **
+                if (j != 0) {
+                    k = i / j;
+                } else {
+                    out.println("&lt;p style='color:red;'&gt;⚠️ Division by zero is not allowed.&lt;/p&gt;");
+                    k = 0;   // or keep undefined
+                }
+            } else {
+                out.println("&lt;p style='color:red;'&gt;⚠️ No operation selected.&lt;/p&gt;");
+                valid = false;
+            }
+        } else if (valid && op == null) {
+            out.println("&lt;p style='color:red;'&gt;⚠️ Please choose an operation.&lt;/p&gt;");
+        }
+
+        // --- display result if everything is fine ---
+        if (valid && op != null && !(op.equals("DIV") && j == 0)) {
+    %&gt;
+            Result is : &lt;%= k %&gt;
+    &lt;%
+        }
+    %&gt;
+    &lt;/font&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+        </div>
+        <div class="small-note" style="margin-top:-1.5rem;">
+            ✔ added input validation · division‑by‑zero guard · error messages (improved for lab).
+        </div>
+
+        <!-- deployment steps -->
+        <h2>⚙️ Deployment (XAMPP Tomcat)</h2>
+        <div class="terminal-step">
+            <p>1️⃣ Open XAMPP Control Panel → start <strong>Tomcat</strong></p>
+            <p>2️⃣ Create folder: <span class="command">C:\xampp\tomcat\webapps\IMCA\</span></p>
+            <p>3️⃣ Copy <strong>ex3.html</strong> and <strong>ex3.jsp</strong> into IMCA</p>
+            <p>4️⃣ Open browser → <span class="command">http://localhost:8080/IMCA/ex3.html</span></p>
+            <p>✅ Tomcat default port is 8080 (if changed, adjust accordingly)</p>
+        </div>
+
+        <!-- sample input / output -->
+        <h2>📋 Example run (user interaction)</h2>
+        <div class="io-example">
+            <div class="line"><span class="comment">&lt;-- form --&gt;</span></div>
+            <div class="line">[x] Addition</div>
+            <div class="line">Enter First value : <span class="output">15</span></div>
+            <div class="line">Enter Second value: <span class="output">4</span></div>
+            <div class="line">(Submit)</div>
+            <div class="line">&nbsp;</div>
+            <div class="line"><span class="comment">&lt;-- result page (ex3.jsp) --&gt;</span></div>
+            <div class="line">Result for ADD</div>
+            <div class="line">Result is : <span class="output">19</span></div>
+            <hr style="margin:0.8rem 0;">
+            <div class="line"><span class="comment">▶️ Division with zero:</span></div>
+            <div class="line">(DIV) 10 / 0 → shows error message, result not printed.</div>
+        </div>
+
+        <!-- important corrections / notes -->
+        <div class="improve-note">
+            <strong style="font-size:1.2rem;">✏️ corrections & improvements added</strong>
+            <ul style="margin-top:0.8rem; margin-left:1.5rem;">
+                <li><strong>Number validation:</strong> try/catch for <code>parseInt</code> → prevents exception on
+                    empty/non‑numeric input.</li>
+                <li><strong>Division by zero:</strong> explicit check and user-friendly message.</li>
+                <li><strong>Null operation:</strong> if no radio selected, <code>op</code> is null → now handled.</li>
+                <li><strong>Comments</strong> added inside code to explain each step (exam friendly).</li>
+                <li><strong>Colour note:</strong> original <code>bgcolor="pink" text="green"</code> kept, but you can
+                    replace with CSS.</li>
+            </ul>
+        </div>
+
+        <!-- summary badges -->
+        <hr>
+        <div
+            style="display: flex; gap: 1rem; flex-wrap: wrap; justify-content: space-evenly; background: #f1f4f9; padding: 1.5rem; border-radius: 1rem;">
+            <div><span style="font-size:1.8rem;">📌</span> <strong>ex3.html</strong> – radio + text fields</div>
+            <div><span style="font-size:1.8rem;">📌</span> <strong>ex3.jsp</strong> – scriptlet + output</div>
+            <div><span style="font-size:1.8rem;">📌</span> <strong>Tomcat</strong> – webapps/IMCA</div>
+            <div><span style="font-size:1.8rem;">📌</span> <strong>URL</strong> – localhost:8080/IMCA/ex3.html</div>
+        </div>
+        <footer>
+            ⚡ JSP notes · corrected with error handling & comments · ready for reference
+        </footer>
+    </div>
+
+    <!-- highlight.js & copy logic -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/jsp.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/html.min.js"></script>
+    <script>
+        hljs.highlightAll();
+
+        // copy button functionality
+        document.querySelectorAll('.copy-btn').forEach(btn => {
+            btn.addEventListener('click', function (e) {
+                const targetId = this.getAttribute('data-code');
+                const codeElement = document.getElementById(targetId);
+                // extract clean code text (without extra highlighting markup)
+                let codeText = codeElement.innerText || codeElement.textContent;
+
+                navigator.clipboard.writeText(codeText).then(() => {
+                    const originalText = this.innerText;
+                    this.innerText = 'Copied!';
+                    this.classList.add('copied');
+                    setTimeout(() => {
+                        this.innerText = originalText;
+                        this.classList.remove('copied');
+                    }, 2000);
+                }).catch(err => {
+                    alert('Copy failed: ' + err);
+                });
+            });
+        });
+    </script>
+    <!-- ensure language-jsp is loaded; if jsp not bundled, fallback to java + xml -->
+</body>
+
+</html>

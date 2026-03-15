@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RMI Lab · Arithmetic operations (Notes)</title>
+    <!-- highlight.js for Java syntax highlighting -->
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-light.min.css">
+    <!-- Google Fonts for clean reading -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz@14..32&family=JetBrains+Mono&display=swap"
+        rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #f5f7fb;
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            color: #1e293b;
+            padding: 2rem 1rem;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 2rem;
+            box-shadow: 0 20px 40px -12px rgba(0, 0, 0, 0.15);
+            overflow: hidden;
+            padding: 2.5rem 2rem;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+            background: linear-gradient(135deg, #2563eb, #1e40af);
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 0.25rem;
+        }
+
+        .subhead {
+            font-size: 1.1rem;
+            color: #475569;
+            border-left: 4px solid #2563eb;
+            padding-left: 1.2rem;
+            margin: 1rem 0 2rem 0;
+        }
+
+        h2 {
+            font-size: 1.8rem;
+            font-weight: 600;
+            margin: 2rem 0 1rem 0;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid #e2e8f0;
+        }
+
+        h3 {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin: 1.8rem 0 0.5rem 0;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        h3 .filename {
+            background: #e9f2ff;
+            color: #1e40af;
+            padding: 0.2rem 1rem;
+            border-radius: 40px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .folder-structure {
+            background: #f1f5f9;
+            border-radius: 20px;
+            padding: 1.5rem;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.95rem;
+            line-height: 1.8;
+            border: 1px solid #cbd5e1;
+            margin: 1.5rem 0;
+        }
+
+        .folder-structure pre {
+            margin: 0;
+            white-space: pre-wrap;
+            word-break: keep-all;
+            color: #ffffff;
+        }
+
+        .check-note {
+            background: #ecfdf5;
+            border-left: 5px solid #10b981;
+            padding: 0.75rem 1.2rem;
+            border-radius: 12px;
+            margin: 1.5rem 0 1rem 0;
+            font-size: 0.95rem;
+            color: #065f46;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        .check-note .emoji {
+            font-size: 1.4rem;
+        }
+
+        .code-card {
+            background: #0f172a;
+            border-radius: 18px;
+            margin: 1.5rem 0 2rem 0;
+            overflow: hidden;
+            border: 1px solid #334155;
+            box-shadow: 0 8px 16px -8px rgba(0, 0, 0, 0.3);
+        }
+
+        .code-header {
+            background: #1e293b;
+            padding: 0.6rem 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: #a5b4fc;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.9rem;
+            border-bottom: 1px solid #334155;
+        }
+
+        .code-header .lang-badge {
+            background: #374151;
+            padding: 0.25rem 0.8rem;
+            border-radius: 30px;
+            color: #cbd5e1;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        .copy-btn {
+            background: transparent;
+            border: 1px solid #4b5563;
+            color: #e2e8f0;
+            padding: 0.25rem 1rem;
+            border-radius: 30px;
+            font-size: 0.8rem;
+            font-family: 'Inter', sans-serif;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .copy-btn:hover {
+            background: #4f46e5;
+            border-color: #4f46e5;
+            color: white;
+        }
+
+        .copy-btn.copied {
+            background: #10b981;
+            border-color: #10b981;
+            color: white;
+        }
+
+        pre {
+            margin: 0;
+            padding: 1.5rem !important;
+            background: #0f172a !important;
+        }
+
+        code {
+            font-family: 'JetBrains Mono', monospace !important;
+            font-size: 0.9rem;
+            line-height: 1.5;
+            color: #e2e8f0;
+        }
+
+        .terminal-step {
+            background: #1e293b;
+            color: #bbf7d0;
+            border-radius: 16px;
+            padding: 1.2rem 1.8rem;
+            font-family: 'JetBrains Mono', monospace;
+            border: 1px solid #334155;
+            margin: 1.5rem 0;
+        }
+
+        .terminal-step p {
+            margin: 0.5rem 0;
+            color: #facc15;
+        }
+
+        .terminal-step .command {
+            color: #94a3b8;
+        }
+
+        .io-example {
+            background: #f8fafc;
+            border-radius: 16px;
+            padding: 1.4rem;
+            border: 1px solid #cbd5e1;
+            font-family: 'JetBrains Mono', monospace;
+            margin: 1.8rem 0;
+        }
+
+        .io-example .line {
+            color: #0f172a;
+            margin: 0.3rem 0;
+        }
+
+        .io-example .output {
+            color: #059669;
+            font-weight: 500;
+        }
+
+        hr {
+            border: none;
+            height: 1px;
+            background: linear-gradient(to right, #e2e8f0, #94a3b8, #e2e8f0);
+            margin: 2.5rem 0;
+        }
+
+        .small-note {
+            background: #fef9c3;
+            color: #854d0e;
+            padding: 0.5rem 1rem;
+            border-radius: 40px;
+            display: inline-block;
+            font-size: 0.85rem;
+            font-weight: 500;
+            margin-top: 0.2rem;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 3rem;
+            color: #64748b;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>🔷 RMI lab · arithmetic operations</h1>
+        <div class="subhead">Distributed computing · complete notes with working code (AddI, AddC, Server, Client)</div>
+
+        <!-- Folder structure -->
+        <h2>📁 Folder structure (lab format)</h2>
+        <div class="folder-structure">
+            <pre>DT_LAB/
+├── AddI.java          (remote interface)
+├── AddC.java          (remote implementation)
+├── AddServer.java     (server with registry)
+└── AddClient.java     (client with user input)</pre>
+        </div>
+        <div class="check-note">
+            <span class="emoji">✅</span> <span><strong>clean layout</strong> – all files in same directory, ready to
+                compile.</span>
+        </div>
+
+        <!-- 1. AddI.java -->
+        <h3>📄 AddI.java <span class="filename">remote interface</span></h3>
+        <div class="code-card">
+            <div class="code-header">
+                <span class="lang-badge">Java RMI</span>
+                <button class="copy-btn" data-code="addi">📋 Copy code</button>
+            </div>
+            <pre><code id="addi" class="language-java">// Remote Interface
+import java.rmi.Remote;
+import java.rmi.RemoteException;
+
+// Interface must extend Remote
+public interface AddI extends Remote {
+
+    // Remote methods must throw RemoteException
+    public int add(int x, int y) throws RemoteException;
+    public int sub(int x, int y) throws RemoteException;
+    public int mul(int x, int y) throws RemoteException;
+    public int div(int x, int y) throws RemoteException;
+}</code></pre>
+        </div>
+        <div class="small-note">✔ Used to declare remote methods – Server will implement this.</div>
+
+        <!-- 2. AddC.java -->
+        <h3>📄 AddC.java <span class="filename">remote implementation</span></h3>
+        <div class="code-card">
+            <div class="code-header">
+                <span class="lang-badge">Java RMI</span>
+                <button class="copy-btn" data-code="addc">📋 Copy code</button>
+            </div>
+            <pre><code id="addc" class="language-java">// Implementation class
+import java.rmi.RemoteException;
+import java.rmi.server.UnicastRemoteObject;
+
+// Must extend UnicastRemoteObject
+public class AddC extends UnicastRemoteObject implements AddI {
+
+    // Constructor must throw RemoteException
+    public AddC() throws RemoteException {
+        super();
+    }
+
+    // Addition
+    public int add(int x, int y) throws RemoteException {
+        return x + y;
+    }
+
+    // Subtraction
+    public int sub(int x, int y) throws RemoteException {
+        return x - y;
+    }
+
+    // Multiplication
+    public int mul(int x, int y) throws RemoteException {
+        return x * y;
+    }
+
+    // Division (with safe check)
+    public int div(int x, int y) throws RemoteException {
+        // Important for lab safety
+        if (y == 0) {
+            System.out.println("Cannot divide by zero");
+            return 0;
+        }
+        return x / y;
+    }
+}</code></pre>
+        </div>
+        <div class="small-note">✔ Server logic here · divide‑by‑zero guard (exam important).</div>
+
+        <!-- 3. AddServer.java -->
+        <h3>📄 AddServer.java <span class="filename">server program</span></h3>
+        <div class="code-card">
+            <div class="code-header">
+                <span class="lang-badge">Java RMI</span>
+                <button class="copy-btn" data-code="addserver">📋 Copy code</button>
+            </div>
+            <pre><code id="addserver" class="language-java">// Server program
+import java.rmi.Naming;
+import java.rmi.registry.LocateRegistry;
+
+public class AddServer {
+    public static void main(String args[]) {
+        try {
+            // Start RMI registry on port 1099
+            LocateRegistry.createRegistry(1099);
+
+            // Create object
+            AddC obj = new AddC();
+
+            // Bind object with name
+            Naming.rebind("AddServer", obj);
+
+            System.out.println("RMI Server Started...");
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+}</code></pre>
+        </div>
+        <div class="small-note">✔ creates registry · binds remote object · output: RMI Server Started...</div>
+
+        <!-- 4. AddClient.java -->
+        <h3>📄 AddClient.java <span class="filename">client with input</span></h3>
+        <div class="code-card">
+            <div class="code-header">
+                <span class="lang-badge">Java RMI</span>
+                <button class="copy-btn" data-code="addclient">📋 Copy code</button>
+            </div>
+            <pre><code id="addclient" class="language-java">// Client program with user input
+import java.rmi.Naming;
+import java.util.Scanner;
+
+public class AddClient {
+    public static void main(String args[]) {
+        try {
+            // Lookup server
+            AddI stub = (AddI) Naming.lookup("rmi://localhost/AddServer");
+
+            Scanner sc = new Scanner(System.in);
+
+            // Input
+            System.out.print("Enter first number: ");
+            int a = sc.nextInt();
+
+            System.out.print("Enter second number: ");
+            int b = sc.nextInt();
+
+            // Output
+            System.out.println("Addition is : " + stub.add(a, b));
+            System.out.println("Subtraction is : " + stub.sub(a, b));
+            System.out.println("Multiplication is : " + stub.mul(a, b));
+            System.out.println("Division is : " + stub.div(a, b));
+
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+}</code></pre>
+        </div>
+        <div class="small-note">✔ interactive input · perfect for lab exam · clear I/O.</div>
+
+        <!-- compilation & run steps -->
+        <h2>⚙️ Compilation & execution</h2>
+        <div class="terminal-step">
+            <p>$ <span class="command">cd D:\vignesh_lab\DT_LAB</span></p>
+            <p>$ <span class="command">javac *.java</span> <span style="color:#94a3b8;">→ generates .class files</span>
+            </p>
+            <p>▸ <strong>output:</strong> AddI.class, AddC.class, AddServer.class, AddClient.class</p>
+            <p style="margin-top:1rem;">$ <span class="command">java AddServer</span> <span style="color:#94a3b8;"># in
+                    first terminal</span></p>
+            <p style="color:#bbf7d0;">RMI Server Started...</p>
+            <p style="margin-top:1rem;">$ <span class="command">java AddClient</span> <span style="color:#94a3b8;"># new
+                    terminal</span></p>
+        </div>
+
+        <!-- example I/O -->
+        <h2>📋 Example run (client side)</h2>
+        <div class="io-example">
+            <div class="line">Enter first number: <span class="output">34</span></div>
+            <div class="line">Enter second number: <span class="output">4</span></div>
+            <div class="line">&nbsp;</div>
+            <div class="line">Addition is : <span class="output">38</span></div>
+            <div class="line">Subtraction is : <span class="output">30</span></div>
+            <div class="line">Multiplication is : <span class="output">136</span></div>
+            <div class="line">Division is : <span class="output">8</span></div>
+        </div>
+        <div class="check-note">
+            <span class="emoji">✅</span> <span>division by zero test: if second number = 0 → returns 0 with console
+                message.</span>
+        </div>
+
+        <!-- extra notes summary -->
+        <hr>
+        <div
+            style="display: flex; gap: 1rem; flex-wrap: wrap; justify-content: space-between; background: #f1f4f9; padding: 1.5rem; border-radius: 1rem;">
+            <div><span style="font-size:1.8rem;">📌</span> <strong>AddI.java</strong> – remote interface</div>
+            <div><span style="font-size:1.8rem;">📌</span> <strong>AddC.java</strong> – UnicastRemoteObject</div>
+            <div><span style="font-size:1.8rem;">📌</span> <strong>Server</strong> – createRegistry + rebind</div>
+            <div><span style="font-size:1.8rem;">📌</span> <strong>Client</strong> – lookup + Scanner</div>
+        </div>
+        <footer>
+            ⚡ notes website · RMI arithmetic lab · ready for reference & exam
+        </footer>
+    </div>
+
+    <!-- highlight.js & copy logic -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/java.min.js"></script>
+    <script>
+        hljs.highlightAll();
+
+        // Copy functionality
+        document.querySelectorAll('.copy-btn').forEach(btn => {
+            btn.addEventListener('click', function (e) {
+                const targetId = this.getAttribute('data-code');
+                const codeElement = document.getElementById(targetId);
+                let codeText = codeElement.innerText || codeElement.textContent;
+
+                // fallback: if code is inside <code> inside <pre>
+                if (!codeText && codeElement.querySelector('code')) {
+                    codeText = codeElement.querySelector('code').innerText;
+                }
+
+                // copy to clipboard
+                navigator.clipboard.writeText(codeText).then(() => {
+                    const originalText = this.innerText;
+                    this.innerText = 'Copied!';
+                    this.classList.add('copied');
+                    setTimeout(() => {
+                        this.innerText = originalText;
+                        this.classList.remove('copied');
+                    }, 2000);
+                }).catch(err => {
+                    alert('Failed to copy: ' + err);
+                });
+            });
+        });
+    </script>
+    <!-- ensure proper ids for code blocks (the <code> tags already have ids, but we also attach to the button via data-code) -->
+</body>
+
+</html>
